@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nativity — عيد ميلاد مجيد</title>
+  <meta name="description" content="A serene Nativity greeting experience with عيد ميلاد مجيد and the traditional hymn نجم أشرق في المشارق." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23080f1d'/%3E%3Cpath d='M32 6l4.2 21.8L58 32l-21.8 4.2L32 58l-4.2-21.8L6 32l21.8-4.2z' fill='%23f8dfa2'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cinzel:wght@400;500;600&family=Inter:wght@300;400;500&family=Noto+Sans+Coptic&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css?v=4" />
+</head>
+<body class="state-home">
+  <!-- Ambient Starfield Canvas -->
+  <canvas id="starfield" aria-hidden="true"></canvas>
+
+  <!-- Subtle Radial Sky Glows -->
+  <div class="sky-glow sky-glow-top" aria-hidden="true"></div>
+  <div class="sky-glow sky-glow-horizon" aria-hidden="true"></div>
+
+  <!-- Screen 1: Home -->
+  <main id="home-screen" class="screen screen-home is-active" aria-label="Home screen">
+    <div class="home-content">
+      <!-- Radiant Star of Bethlehem -->
+      <div class="bethlehem-star" aria-hidden="true">
+        <div class="star-halo"></div>
+        <svg class="star-svg" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="starCore" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#fffdf5" stop-opacity="1" />
+              <stop offset="35%" stop-color="#f7d996" stop-opacity="0.9" />
+              <stop offset="100%" stop-color="#d49e46" stop-opacity="0" />
+            </radialGradient>
+            <linearGradient id="rayV" x1="60" y1="0" x2="60" y2="120" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#f7d996" stop-opacity="0" />
+              <stop offset="45%" stop-color="#fff9e6" stop-opacity="0.95" />
+              <stop offset="55%" stop-color="#fff9e6" stop-opacity="0.95" />
+              <stop offset="100%" stop-color="#f7d996" stop-opacity="0" />
+            </linearGradient>
+            <linearGradient id="rayH" x1="0" y1="60" x2="120" y2="60" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#f7d996" stop-opacity="0" />
+              <stop offset="45%" stop-color="#fff9e6" stop-opacity="0.9" />
+              <stop offset="55%" stop-color="#fff9e6" stop-opacity="0.9" />
+              <stop offset="100%" stop-color="#f7d996" stop-opacity="0" />
+            </linearGradient>
+          </defs>
+          <circle cx="60" cy="60" r="34" fill="url(#starCore)" />
+          <path d="M60 2 L62.2 57.8 L60 118 L57.8 57.8 Z" fill="url(#rayV)" />
+          <path d="M8 60 L57.8 58 L112 60 L57.8 62 Z" fill="url(#rayH)" />
+          <path d="M60 32 L63 57 L88 60 L63 63 L60 88 L57 63 L32 60 L57 57 Z" fill="#fff7df" opacity="0.9" />
+          <path d="M36 36 L60 58 L84 36 L62 60 L84 84 L60 62 L36 84 L58 60 Z" fill="#f5d58a" opacity="0.4" />
+        </svg>
+      </div>
+
+      <p class="eyebrow" dir="rtl" lang="ar">بِشَارَةُ السَّلَامِ وَالفَرَح</p>
+
+      <div class="home-rule" aria-hidden="true">
+        <span></span>
+        <i class="diamond"></i>
+        <span></span>
+      </div>
+
+      <button id="nativity-btn" class="nativity-button" type="button" aria-label="Go to Nativity page and play background music">
+        <span class="btn-shimmer" aria-hidden="true"></span>
+        <span class="btn-label">nativity</span>
+      </button>
+
+      <p class="home-hint" dir="rtl" lang="ar">
+        <svg class="hint-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 18V5l12-2v13"></path>
+          <circle cx="6" cy="18" r="3"></circle>
+          <circle cx="18" cy="16" r="3"></circle>
+        </svg>
+        <span>نجم أشرق في المشارق</span>
+      </p>
+    </div>
+  </main>
+
+  <!-- Screen 2: Nativity -->
+  <section id="nativity-screen" class="screen screen-nativity" aria-label="Nativity greeting page" aria-hidden="true">
+    <header class="nativity-topbar">
+      <button id="back-btn" class="ghost-btn" type="button" aria-label="Back to home screen">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M19 12H5"></path>
+          <path d="M12 19l-7-7 7-7"></path>
+        </svg>
+        <span>Home</span>
+      </button>
+
+      <div class="topbar-actions">
+        <button id="lyrics-toggle-btn" class="ghost-btn" type="button" aria-expanded="false" aria-controls="lyrics-drawer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+          </svg>
+          <span dir="rtl" lang="ar">كلمات اللحن</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="nativity-stage">
+      <figure class="nativity-figure">
+        <div class="image-halo" aria-hidden="true"></div>
+        <div class="image-frame">
+          <img
+            id="nativity-image"
+            src="./assets/nativity.jpg"
+            alt="The Nativity scene in Bethlehem beneath the shining star, with Mary, Joseph, the Baby Jesus in the manger, shepherds, and animals"
+            loading="eager"
+          />
+          <div class="frame-corner tl" aria-hidden="true"></div>
+          <div class="frame-corner tr" aria-hidden="true"></div>
+          <div class="frame-corner bl" aria-hidden="true"></div>
+          <div class="frame-corner br" aria-hidden="true"></div>
+        </div>
+        <figcaption class="greeting-block" dir="rtl" lang="ar">
+          <div class="greeting-divider" aria-hidden="true">
+            <span></span>
+            <i class="diamond"></i>
+            <span></span>
+          </div>
+          <h1 class="greeting-title">عيد ميلاد مجيد</h1>
+        </figcaption>
+      </figure>
+
+      <!-- In-Page Hymn Player -->
+      <div class="hymn-card" id="hymn-card" role="region" aria-label="نجم أشرق في المشارق">
+        <div class="hymn-card-header" dir="rtl" lang="ar">
+          <div class="hymn-header-meta">
+            <div class="eq-bars is-active" id="eq-bars" aria-hidden="true">
+              <span></span><span></span><span></span><span></span>
+            </div>
+            <div>
+              <p class="music-title">نجم أشرق في المشارق</p>
+              <p class="music-status" id="music-status">خورس آفا أنطوني والمعلم بولا منير</p>
+            </div>
+          </div>
+
+          <div class="hymn-header-actions">
+            <button id="toggle-video-btn" class="mini-pill-btn" type="button" aria-expanded="true" aria-controls="embed-wrap" title="إخفاء أو إظهار الفيديو مع استمرار الصوت">
+              إخفاء الفيديو
+            </button>
+
+            <button id="local-audio-btn" class="music-icon-btn" type="button" aria-label="Choose local MP3 file" title="تحميل ملف MP3 من جهازك">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="17 8 12 3 7 8"></polyline>
+                <line x1="12" y1="3" x2="12" y2="15"></line>
+              </svg>
+            </button>
+            <input id="local-audio-input" type="file" accept="audio/*" hidden />
+          </div>
+        </div>
+
+        <div class="embed-wrap" id="embed-wrap">
+          <iframe
+            id="yt-iframe"
+            title="نجم أشرق في المشارق — خورس آفا أنطوني والمعلم بولا منير"
+            src="about:blank"
+            allow="autoplay; accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen
+          ></iframe>
+        </div>
+
+        <!-- Optional local MP3 player shown when the user selects an audio file -->
+        <div class="local-audio-wrap" id="local-audio-wrap" hidden>
+          <audio id="local-audio-el" controls loop preload="none"></audio>
+        </div>
+      </div>
+    </div>
+
+    <!-- Lyrics Drawer: Arabic + Authentic Coptic + Coptic-Arabic -->
+    <aside id="lyrics-drawer" class="lyrics-drawer" dir="rtl" lang="ar" aria-label="كلمات نجم أشرق في المشارق" hidden>
+      <div class="lyrics-card">
+        <div class="lyrics-header">
+          <h2>نجم أشرق في المشارق</h2>
+          <button id="lyrics-close-btn" class="music-icon-btn" type="button" aria-label="Close lyrics">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+        <p class="lyrics-subtitle">
+          مرد إنجيل قداس عيد الميلاد المجيد —
+          <span class="coptic-inline" lang="cop" dir="ltr">Ⲟⲩⲥⲓⲟⲩ ⲁϥϣⲁⲓ</span>
+        </p>
+
+        <!-- Language Filter Tabs -->
+        <div class="lyrics-tabs" role="tablist" aria-label="اختر لغة عرض الكلمات">
+          <button class="lyrics-tab is-active" type="button" role="tab" aria-selected="true" data-lang="both">عربي + قبطي</button>
+          <button class="lyrics-tab" type="button" role="tab" aria-selected="false" data-lang="ar">عربي</button>
+          <button class="lyrics-tab" type="button" role="tab" aria-selected="false" data-lang="cop">قبطي</button>
+        </div>
+
+        <div class="lyrics-body" data-show="both">
+          <!-- Stanza 1 -->
+          <div class="stanza">
+            <p class="stanza-cop" lang="cop" dir="ltr">
+              Ⲟⲩⲥⲓⲟⲩ ⲁϥϣⲁⲓ ϧⲉⲛ ⲛⲓⲙⲁⲛ̀ϣⲁⲓ:<br />
+              ⲁ̀ⲛⲓⲙⲁⲅⲟⲥ ⲙⲟϣⲓ ⲛ̀ⲥⲱϥ:<br />
+              ϣⲁ ⲛ̀ⲧⲉϥⲉ̀ⲛⲟⲩ ⲉ̀Ⲃⲏⲑⲗⲉⲉⲙ:<br />
+              ⲁⲩⲟⲩⲱ̀ϣⲧ ⲙ̀ⲡ̀Ⲟⲩⲣⲟ ⲛ̀ⲛⲓⲉ̀ⲱ̀ⲛ.
+            </p>
+            <p class="stanza-translit">
+              أوسيو أفشاي خين ني مانشاي<br />
+              آني ماجوس موشي إنسوف<br />
+              شا إنتيف إينو إفيثليئيم<br />
+              أفؤوشت إم إبؤرو إنني إي أون.
+            </p>
+            <p class="stanza-ar verse-highlight">
+              نَجْمٌ أَشْرَقَ فِي الْمَشَارِقِ<br />
+              وَالْمَجُوسُ تَبِعُوهُ<br />
+              حَتَّى أَدْخَلَهُمْ بَيْتَ لَحْمٍ<br />
+              وَسَجَدُوا لِمَلِكِ الدُّهُورِ.
+            </p>
+          </div>
+
+          <!-- Stanza 2 -->
+          <div class="stanza">
+            <p class="stanza-cop" lang="cop" dir="ltr">
+              Ⲁⲗⲗⲏⲗⲟⲩⲓⲁ Ⲁⲗⲗⲏⲗⲟⲩⲓⲁ Ⲁⲗⲗⲏⲗⲟⲩⲓⲁ Ⲁⲗⲗⲏⲗⲟⲩⲓⲁ:<br />
+              Ⲓⲏ̅ⲥ̅ Ⲡⲭ̅ⲥ̅ ⲡ̀Ϣⲏⲣⲓ ⲙ̀Ⲫϯ:<br />
+              ⲫⲏⲉ̀ⲧⲁⲩⲙⲁⲥϥ ϧⲉⲛ Ⲃⲏⲑⲗⲉⲉⲙ.
+            </p>
+            <p class="stanza-translit">
+              الليلويا، الليلويا، الليلويا، الليلويا<br />
+              إيسوس بي إخرستوس إبشيري إم إفنوتي<br />
+              في إيتاف ماسف خين فيثليئيم.
+            </p>
+            <p class="stanza-ar verse-alleluia">
+              هَلِّيلُويَا، هَلِّيلُويَا، هَلِّيلُويَا، هَلِّيلُويَا<br />
+              يَسُوعُ الْمَسِيحُ ابْنُ اللَّهِ<br />
+              الَّذِي وُلِدَ فِي بَيْتَ لَحْمٍ.
+            </p>
+          </div>
+
+          <!-- Stanza 3 -->
+          <div class="stanza stanza-last">
+            <p class="stanza-cop" lang="cop" dir="ltr">
+              Ⲫⲁⲓ ⲉ̀ⲣⲉ ⲡⲓⲱ̀ⲟ̀ⲩ ⲉⲣⲡ̀ⲣⲉⲡⲓ ⲛⲁϥ:<br />
+              ⲛⲉⲙ Ⲡⲉϥⲓⲱⲧ ⲛ̀ⲁ̀ⲅⲁⲑⲟⲥ:<br />
+              ⲛⲉⲙ ⲡⲓⲠ̀ⲛⲉⲩⲙⲁ ⲉ̅ⲑ̅ⲩ̅:<br />
+              ⲓⲥϫⲉⲛ ϯⲛⲟⲩ ⲛⲉⲙ ϣⲁ ⲉ̀ⲛⲉϩ. Ⲁⲙⲏⲛ.
+            </p>
+            <p class="stanza-translit">
+              فاي إيري بي أوؤو إربريبي ناف<br />
+              نيم بيف يوت إن آغاثوس<br />
+              نيم بي إبنيفما إثؤواب<br />
+              يس جين تينو نيم شا إينيه. آمين.
+            </p>
+            <p class="stanza-ar verse-doxology">
+              هَذَا يَنْبَغِي لَهُ الْمَجْدُ<br />
+              مَعَ أَبِيهِ الصَّالِحِ<br />
+              وَالرُّوحِ الْقُدُسِ<br />
+              مِنَ الآنَ وَإِلَى الأَبَدِ. آمِين.
+            </p>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </section>
+
+  <script src="./app.js?v=4"></script>
+</body>
+</html>
